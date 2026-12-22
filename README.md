@@ -1,7 +1,11 @@
 # ai-skills
 
-Coding standards for AI agents, packaged as Claude Code skills. Each skill teaches one
-language the same way: modern features used for what they are for, immutable data, small
+Skills for AI coding agents, packaged for Claude Code. Two kinds live here: coding
+standards, one per language, and workflow skills that cover the work around the code.
+
+## Coding standards
+
+Each skill teaches one language the same way: modern features used for what they are for, immutable data, small
 named functions, one home for every rule, errors that travel to one handler, structured
 logs, and tests that run the real thing with fakes passed in.
 
@@ -10,10 +14,38 @@ logs, and tests that run the real thing with fakes passed in.
 | `skills/java-coding` | Java 17/21/25 with Spring Boot: records, sealed types, Optional, streams, JPA, transactions, SLF4J, JUnit 5, AssertJ, Testcontainers, jolta for JDKs |
 | `skills/typescript-coding` | TypeScript on Node: strict types, discriminated unions, zod at the boundary, Express/Fastify layering, pino, Vitest, MSW |
 | `skills/python-coding` | Python 3.12/3.13/3.14: frozen dataclasses, pydantic at the boundary, FastAPI, SQLAlchemy 2.0 on Postgres, structlog, pytest, uv and ruff |
+| `skills/rust-coding` | Rust on stable (edition 2024) with tokio: newtypes, enums for state, typed errors, traits for wiring, clippy, tests with fakes |
 
-## Layout of a skill
+## Workflow skills
 
-Every skill has the same shape so an agent loads only what the task needs:
+One short `SKILL.md` each, no references. They name each other where one hands off to
+the next, so install the ones a skill mentions alongside it.
+
+| Skill | Use it to |
+|---|---|
+| `skills/grilling` | Be interviewed about a plan until nothing is assumed |
+| `skills/domain-modeling` | Keep `GLOSSARY.md` and ADRs sharp |
+| `skills/codebase-design` | Shape deep modules and place seams |
+| `skills/research` | Gather cited facts from primary sources |
+| `skills/prototype` | Answer one design question with throwaway code |
+| `skills/to-spec` | Write the conversation up as a spec |
+| `skills/to-tickets` | Split a spec into vertical-slice tickets |
+| `skills/implement` | Build a ticket or a whole spec, test-first |
+| `skills/tdd` | Run the red-green loop at agreed seams |
+| `skills/diagnosing-bugs` | Find a hard bug from a failing signal |
+| `skills/spec-review` | Review a diff against standards and against its spec |
+| `skills/pr` | Write a pull request body |
+| `skills/handoff` | Pass work to a fresh session |
+| `skills/retro` | Improve the agent's environment after a session |
+| `skills/writing-for-agents` | Write skills and steering files |
+
+The usual path: `grilling`, then `to-spec`, `to-tickets`, `implement` (which runs `tdd`
+and `spec-review`), `pr`, and `retro`. The tracker is whatever the repo's `CLAUDE.md`
+says; failing that, GitHub issues through `gh`, or files under `.scratch/`.
+
+## Layout of a coding skill
+
+Every coding skill has the same shape so an agent loads only what the task needs:
 
 ```
 skills/<name>/
@@ -21,7 +53,7 @@ skills/<name>/
   references/style.md         # types, data, functions, errors, async
   references/architecture.md  # layout, wiring, config, database, HTTP, logging, tooling
   references/testing.md       # what to fake, what to run for real, test shape
-  references/stack.md         # preferred libraries, databases, queues, AWS services; and what not to use
+  references/stack.md         # preferred libraries, databases, queues, AWS services; and what not to use (not yet in rust-coding)
   references/refactoring.md   # the sub-skill for changing code that already works
 ```
 
@@ -67,13 +99,11 @@ The list will grow. To add a pick:
 
 ## Writing a new skill
 
-- Mirror the four references. A language with no async story can leave the section out;
-  do not invent one.
-- The `description` in `SKILL.md`'s front matter is what makes the skill trigger. Lead
-  with writing, list the everyday phrasings ("add a function", "fix this bug"), and name
-  the concrete smells a reviewer would see in a diff.
-- Every rule carries its reason in the reference, in one sentence. A rule without a reason
-  gets argued with.
-- Say which version introduced an API. Agents get the installed version wrong when the
-  skill does not tell them to check.
-- Plain prose. No em-dashes, no "not X but Y", no bullet that is a paragraph.
+Follow `skills/writing-for-agents`. For a coding skill, also mirror the references above;
+a language with no async story can leave the section out.
+
+## Credits
+
+The workflow skills are adapted from Matt Pocock's
+[skills](https://github.com/mattpocock/skills) (MIT), rewritten and condensed to this
+repo's conventions. See `THIRD_PARTY.md`.
