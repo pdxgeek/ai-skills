@@ -15,6 +15,7 @@ logs, and tests that run the real thing with fakes passed in.
 | `skills/typescript-coding` | TypeScript on Node: strict types, discriminated unions, zod at the boundary, Express/Fastify layering, pino, Vitest, MSW |
 | `skills/python-coding` | Python 3.12/3.13/3.14: frozen dataclasses, pydantic at the boundary, FastAPI, SQLAlchemy 2.0 on Postgres, structlog, pytest, uv and ruff |
 | `skills/rust-coding` | Rust on stable (edition 2024) with tokio: newtypes, enums for state, typed errors, traits for wiring, clippy, tests with fakes |
+| `skills/other-coding-languages-guidelines` | Every other language (Go, Kotlin, C#, SQL, shell, Terraform and the rest): the same standard with the language-specific parts removed, in one file with no references |
 
 ## Workflow skills
 
@@ -107,3 +108,7 @@ a language with no async story can leave the section out.
 The workflow skills are adapted from Matt Pocock's
 [skills](https://github.com/mattpocock/skills) (MIT), rewritten and condensed to this
 repo's conventions. See `THIRD_PARTY.md`.
+
+`other-coding-languages-guidelines` takes its working habits (state assumptions, keep it
+simple, change only what was asked, verify against a goal) from
+[andrej-karpathy-skills](https://github.com/forrestchang/andrej-karpathy-skills) (MIT).
