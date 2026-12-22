@@ -9,6 +9,13 @@ Build a signal that shows the bug, shrink it, then reason from evidence. Redact 
 from every command and output you show; read credentials from the environment so they
 never appear in a script.
 
+## 0. Size the bug
+
+Spend a few minutes reading the error and the code it points at. When the cause is
+plain and a test can confirm it, go straight to step 5. Use the full loop when the first
+read does not explain the symptom, the failure is intermittent, or a first fix did not
+hold.
+
 ## 1. Build a feedback loop
 
 This step is most of the work. With one fast command that fails on this bug, the cause
@@ -28,7 +35,8 @@ Ways to get one, cheapest first:
 Then tighten it: faster (skip unrelated setup), sharper (assert the exact symptom),
 deterministic (pin time, seed randomness, isolate files and network). For a flaky bug
 raise the failure rate with repetition, parallelism or stress until it fails often enough
-to work against.
+to work against. Run repetition, stress and fuzz loops only against a local or disposable
+environment; a shared one has other users and real data.
 
 **Done when** one command exists, you have run it, and it fails on the user's exact
 symptom, gives the same verdict each run, takes seconds, and needs no human. If you

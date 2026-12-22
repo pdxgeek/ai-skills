@@ -8,6 +8,12 @@ description: Interview the user about a plan, design or decision until nothing i
 Question the user until both sides hold the same picture of the plan. Treat the plan as
 a tree of decisions: each answer opens the decisions that depend on it.
 
+## Size the session
+
+Match the depth to the stakes. For a small or easily reversed decision, ask one round of
+at most five questions and stop. Work the whole tree when the plan spans several
+sessions of work or includes something hard to undo.
+
 ## Rounds
 
 - Ask in rounds. A round holds every question that can be answered now, meaning nothing

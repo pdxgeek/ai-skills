@@ -1,12 +1,17 @@
 ---
 name: research
-description: Investigate a question against primary sources and save the findings as a cited Markdown file. Use when the user wants a topic researched, wants API or documentation facts gathered before a decision, or asks to "look into" or "find out how X works".
+description: Investigate a question against primary sources and save the findings as a cited Markdown file. Use when the user wants a topic researched, wants API or documentation facts gathered before a decision, or asks for findings to be written up with sources.
 ---
 
 # Research
 
-Hand the reading to a background sub-agent with a fresh context, so the main thread keeps
-working and stays free of page dumps. Brief it to:
+Size the question first. When one source will answer it (a single doc page, one file of
+source), read it inline and answer with the citation; write no file unless asked. A
+sub-agent costs more than the lookup.
+
+When it needs several sources or a comparison, hand the reading to a background
+sub-agent with a fresh context, so the main thread keeps working and stays free of page
+dumps. Brief it to:
 
 1. **Use primary sources**: official documentation, source code, specifications, the
    provider's own API reference. A blog post about the docs is a lead to follow back to

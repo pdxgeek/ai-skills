@@ -12,9 +12,10 @@ What makes a good test, what to fake and what to run for real are in the languag
 
 ## Agree the seams first
 
-A seam is the public interface a test goes through. Before any test, list the seams you
-plan to test, with one line each on what a test there catches and what it misses, and
-confirm the list with the user. Testing effort is finite; agreeing the seams puts it on
+A seam is the public interface a test goes through. When the spec or ticket already
+names the seams, use those and do not ask again; a sub-agent has nobody to ask.
+Otherwise, before any test, list the seams you plan to test, with one line each on what
+a test there catches and what it misses, and confirm the list with the user. Testing effort is finite; agreeing the seams puts it on
 the paths that matter. Prefer an existing seam and the highest one that reaches the
 behaviour. When the shape of the interface is itself in doubt, read `codebase-design`.
 

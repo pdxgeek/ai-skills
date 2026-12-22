@@ -20,7 +20,8 @@ when it is not.
 2. List the seams the feature will be tested through. Prefer existing seams and the
    highest one that reaches the behaviour; fewer seams means fewer places tests can break.
    Confirm the list with the user.
-3. Write the spec with the sections below and publish it.
+3. Write the spec with the sections below and show the draft to the user.
+4. Publish once they approve. An issue notifies people and is awkward to take back.
 
 ## Sections
 

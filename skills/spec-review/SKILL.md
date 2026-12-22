@@ -1,6 +1,6 @@
 ---
 name: spec-review
-description: Review a branch or diff on two separate axes - does it follow the repo's coding standards, and does it do what the spec or issue asked. Use when the user asks to review a branch, a PR or work in progress against a base, or to check that an implementation matches its ticket.
+description: Review a diff against its spec or ticket and against the repo's coding standards, reported as two separate axes. Use when the user asks whether an implementation matches its spec, issue or ticket, or asks for a spec review of a branch or PR. For a plain bug-hunting review with no spec in play, use the built-in code review.
 ---
 
 # Spec review
@@ -36,10 +36,20 @@ says there is none, skip the spec axis and say so in the report.
 The repo's documents win where they differ from a skill. Skip anything a linter or
 formatter already enforces.
 
-## 4. Review on both axes
+## 4. Size the review
 
-Run two sub-agents in parallel, each with a fresh context, so neither report colours the
-other. Give both the diff commands and the commit list.
+Run `git diff --merge-base <base> --shortstat` and pick the path:
+
+| Diff | Path |
+|---|---|
+| Under about 200 changed lines in one language | Review inline, one axis then the other. Read only the language skill's `SKILL.md` |
+| Larger, or several languages | Two sub-agents in parallel, each with a fresh context, so neither report colours the other. Add `references/refactoring.md` to the standards material |
+
+Sub-agents cost a full context each, which a small diff does not repay.
+
+## 5. Review on both axes
+
+Give each reviewer the diff commands and the commit list.
 
 - **Standards.** Give it the files from step 3. Ask for each breach with the rule cited
   (file and rule) and the hunk quoted, marked as a hard breach of a written rule or a
@@ -47,7 +57,7 @@ other. Give both the diff commands and the commit list.
 - **Spec.** Give it the spec. Ask for requirements that are missing or partial, behaviour
   nobody asked for, and requirements implemented wrongly, each with the spec line quoted.
 
-## 5. Report
+## 6. Report
 
 Present the findings under `## Standards` and `## Spec`, unmerged and unranked across
 axes. End with one line per axis: the count and the worst finding.

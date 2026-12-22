@@ -17,6 +17,8 @@ task should have and needs no skill.
   `GLOSSARY.md` and one `docs/adr/` per context. Follow the map; do not create one
   unless the user asks.
 - Create a file only when there is something to put in it. Empty scaffolding goes stale.
+- Ask before creating `GLOSSARY.md` or the first ADR in a repo that has none, since that
+  starts a convention the team has to keep. Update existing ones without asking.
 
 ## During the conversation
 

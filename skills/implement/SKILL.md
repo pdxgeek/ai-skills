@@ -10,6 +10,20 @@ disable-model-invocation: true
 issues through `gh` when the remote is GitHub, and files under `.scratch/<feature>/` when
 it is not.
 
+## Size the work first
+
+Read the ticket and the code it touches, then pick the lightest path that fits. Say
+which one you picked and why in one line, so the user can overrule it.
+
+| Size | Signs | Path |
+|---|---|---|
+| Small | One or two files, under about 50 changed lines, no new interface | Write the test and the change directly, run the checks, commit. Skip `spec-review` and say it was skipped |
+| Standard | One ticket, or a new interface or seam | "One ticket" below |
+| Large | Several tickets with blocking links, and the user asked for a parallel run | "A whole spec, in parallel" below |
+
+When in doubt between two sizes, take the heavier one for anything hard to reverse
+(schema, public API, data migration) and the lighter one otherwise.
+
 ## One ticket
 
 1. Fetch the ticket and its spec. State the ticket's title before starting; ask when the
@@ -28,8 +42,9 @@ drive each one. The tickets form a graph. At any moment some are ready: every ti
 whose blockers are done.
 
 1. Read the spec and all tickets. Create one integration branch.
-2. Start a fresh sub-agent per ready ticket, each in its own git worktree branched from
-   the integration branch, in the background. Each follows "One ticket" steps 1 to 4 and
+2. Start a fresh sub-agent per ready ticket, at most three at a time, each in its own
+   git worktree branched from the integration branch, in the background. More than
+   three spends tokens in a burst and makes merges collide. Each follows "One ticket" steps 1 to 4 and
    merges the integration branch tip into its own branch before reporting done.
 3. As each finishes, merge its branch into the integration branch, then start whatever
    tickets that unblocked.
@@ -37,5 +52,5 @@ whose blockers are done.
    the spec, ticket and commits; pasted copies spend context and drift from the source.
 5. When every ticket is merged, run `spec-review` on the integration branch and fix the
    findings in one fresh sub-agent.
-6. Close the tickets the way the tracker closes work, remove the worktrees, and report
-   the branch. Open a pull request only when the user asks, written with `pr`.
+6. Remove the worktrees and report the branch. List the tickets you are about to close
+   and wait for the user's go-ahead before closing them. Open a pull request only when the user asks, written with `pr`.
