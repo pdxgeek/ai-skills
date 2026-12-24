@@ -12,7 +12,7 @@ logs, and tests that run the real thing with fakes passed in.
 | Skill | Covers |
 |---|---|
 | `skills/java-coding` | Java 17/21/25 with Spring Boot: records, sealed types, Optional, streams, JPA, transactions, SLF4J, JUnit 5, AssertJ, Testcontainers, jolta for JDKs |
-| `skills/typescript-coding` | TypeScript on Node: strict types, discriminated unions, zod at the boundary, Express/Fastify layering, pino, Vitest, MSW |
+| `skills/typescript-coding` | TypeScript on Node: strict types, discriminated unions, zod at the boundary, Hono/Fastify/Express layering, server-rendered TSX, pino, Vitest, MSW |
 | `skills/python-coding` | Python 3.12/3.13/3.14: frozen dataclasses, pydantic at the boundary, FastAPI, SQLAlchemy 2.0 on Postgres, structlog, pytest, uv and ruff |
 | `skills/rust-coding` | Rust on stable (edition 2024) with tokio: newtypes, enums for state, typed errors, traits for wiring, clippy, tests with fakes |
 | `skills/other-coding-languages-guidelines` | Every other language (Go, Kotlin, C#, SQL, shell, Terraform and the rest): the same standard with the language-specific parts removed, in one file with no references |
