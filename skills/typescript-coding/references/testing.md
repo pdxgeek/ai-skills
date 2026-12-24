@@ -54,7 +54,8 @@ Check the installed Vitest major before writing config or mocks.
   modules that cannot be injected, which is rare once there is a composition root.
 - Repositories run against the real database in a container. Mocking the query builder
   tests nothing about the SQL.
-- Controllers run through the real router with `supertest` (or Fastify's `inject`) and a
+- Controllers run through the real router with `supertest` (or Fastify's `inject`, or
+  Hono's `app.request()`, which needs no listening server) and a
   fake service, so parsing, routing and error mapping are exercised.
 - The network edge (OpenAI, S3, partner APIs) is mocked with MSW at the HTTP level,
   never by mocking your own client wrapper.

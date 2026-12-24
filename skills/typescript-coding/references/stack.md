@@ -38,7 +38,7 @@ Lint and format · Not this
 | Runtime | Current **Node LTS**, pinned with **Volta** in `package.json` | Never nvm or brew. `engines` set so a wrong Node fails `npm ci`. |
 | Package manager | **npm** with a committed `package-lock.json`; `npm ci` in CI | pnpm where the repo already uses it. |
 | Language | **TypeScript**, strict, ESM (`"type": "module"`) | `erasableSyntaxOnly` so Node's type stripping can run it. |
-| Running TypeScript | Node's native type stripping (`node --experimental-strip-types` or 22.18+/24 default), **tsx** where a repo still needs transforms | `tsc --noEmit` is the type check; `ts-node` is retired. |
+| Running TypeScript | Node's native type stripping (`node --experimental-strip-types` or 22.18+/24 default), **tsx** where a repo still needs transforms | `tsc --noEmit` is the type check; `ts-node` is retired. Type stripping does not transform JSX, so a repo with `.tsx` views runs through tsx locally and an esbuild build for the image. |
 | Bundling (Lambda, CLI) | **esbuild** | One file per entry point, external AWS SDK. |
 | Monorepo | **npm workspaces**; **Turborepo** only when build caching is measured to matter | |
 
@@ -46,8 +46,10 @@ Lint and format · Not this
 
 | Need | Pick | Notes |
 |---|---|---|
-| HTTP server | **Fastify** for a new service; **Express 5** where the repo already runs it | Fastify's schema-based routing and built-in pino fit the standard. Express 5 handles async rejections natively. |
-| Validation and parsing | **zod** | `z.infer` is the only source of the type. `fastify-type-provider-zod` on Fastify. |
+| HTTP server | **Fastify** for a new API service; **Hono** on `@hono/node-server` for an app that renders its pages on the server; **Express 5** where the repo already runs it | Fastify's schema-based routing and built-in pino fit the standard. Hono has server-rendered TSX built in and route input types flow into the handler. Express 5 handles async rejections natively. |
+| Server-rendered pages | Hono's JSX (`hono/jsx`) with the `jsxRenderer` layout middleware; `c.render()` from the controller | Pages are components taking typed props; no data loading inside a component. React only where a component must be shared with a React-only consumer. |
+| CSS for server-rendered pages | **Tailwind** built by its CLI into one static file | Class names are written out in the TSX so the build can find them; never assembled from strings or taken from user or generated content. |
+| Validation and parsing | **zod** | `z.infer` is the only source of the type. `fastify-type-provider-zod` on Fastify, `@hono/zod-validator` on Hono. |
 | Dependency wiring | Factory functions taking a `deps` object, one composition root | No DI container, no decorators. |
 | GraphQL (when required) | **GraphQL Yoga** with **Pothos** for a code-first schema | REST by default; GraphQL only when clients need the shape flexibility. |
 | OpenAPI | Generated from the zod schemas (`@asteasolutions/zod-to-openapi` or Fastify Swagger) | Never hand-maintained. |
@@ -101,7 +103,7 @@ Lint and format · Not this
 |---|---|---|
 | JWT and JOSE | **jose** | Never `jsonwebtoken` in new code. |
 | Passwords | **argon2** (or `bcrypt`) | Never a hand-rolled hash. |
-| HTTP hardening | **@fastify/helmet** / **helmet**, **@fastify/rate-limit** / **express-rate-limit**, **@fastify/cors** / **cors** | |
+| HTTP hardening | Fastify / Express: **@fastify/helmet** / **helmet**, **@fastify/rate-limit** / **express-rate-limit**, **@fastify/cors** / **cors**. Hono: built-in `hono/secure-headers`, `hono/cors`, `hono/csrf`, `hono/body-limit`, and **hono-rate-limiter** for rate limits | `hono-rate-limiter` is a community package; it is listed because Hono ships no rate limiter. |
 | Dependency vulnerabilities | **Dependabot** plus `npm audit --omit=dev` in CI | |
 
 ## Testing
@@ -109,7 +111,7 @@ Lint and format · Not this
 | Need | Pick | Notes |
 |---|---|---|
 | Runner | **Vitest** | Never Jest, Mocha or Chai in new code. |
-| HTTP edges | **MSW** with `onUnhandledRequest: 'error'`; `app.inject()` on Fastify / **supertest** on Express for inbound | |
+| HTTP edges | **MSW** with `onUnhandledRequest: 'error'`; `app.inject()` on Fastify / `app.request()` on Hono / **supertest** on Express for inbound | |
 | Database | **Testcontainers** (`@testcontainers/postgresql`) | Never SQLite or an in-memory fake standing in for Postgres. |
 | Browser end to end | **Playwright** | |
 | Fakes | Two-line objects passed through `deps` | Never `vi.mock` of `src/`. |

@@ -245,7 +245,8 @@ is a record with a message, not a sentence with values glued in.
 ## Security basics
 
 - Validate and bound every input: schema-validate body, query, params and the headers
-  you read; cap body size (`express.json({ limit: '100kb' })`, Fastify `bodyLimit`).
+  you read; cap body size (`express.json({ limit: '100kb' })`, Fastify `bodyLimit`, Hono
+  `bodyLimit({ maxSize })` from `hono/body-limit`).
 - Prototype pollution: never deep-merge user input into objects, never bracket-access a
   plain object with a user-controlled key; use `Map` or `Object.create(null)`, freeze
   config. Express 5 gives `req.params` a null prototype and a `simple` query parser for
@@ -255,7 +256,7 @@ is a record with a message, not a sentence with values glued in.
 - No `eval`, `new Function`, or `node:vm` as a sandbox. No `child_process.exec` with
   interpolation; `execFile` with an args array. File paths built from user input go
   through `path.resolve` plus a prefix check.
-- `helmet` (or `@fastify/helmet`) for headers, including a `default-src 'none'` CSP on
+- `helmet` (or `@fastify/helmet`, or Hono's `secureHeaders()`) for headers, including a `default-src 'none'` CSP on
   an API. Rate-limit auth and expensive routes with a shared store when multi-instance.
   CORS allowlist, never `*` with credentials. Cookies `httpOnly`, `secure`, `sameSite`.
 - Dependencies: commit the lockfile, `npm ci` in CI, `npm audit` or an equivalent with

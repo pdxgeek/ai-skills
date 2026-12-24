@@ -27,6 +27,9 @@ Collections · Boundaries and validation · Errors · Async · Performance on th
   unified error customisation under one `error` option, and replaced `.strict()` and
   `.passthrough()` with `z.strictObject()` and `z.looseObject()`. See Boundaries.
 - Express 5 forwards async rejections to the error middleware natively. See Errors.
+- Hono 5 is ESM only, needs Node 22.12+, ships runtime adapters as separate packages
+  (`@hono/node-server`), and types `c.req.json()` as `unknown`. Check the installed
+  major before following a v4 example. See Boundaries and Errors.
 - Vitest 4 and 5 changed mocking defaults and config keys. See `testing.md`.
 
 ## Types
@@ -228,6 +231,11 @@ Collections · Boundaries and validation · Errors · Async · Performance on th
   read-only getter with the `simple` parser (no nested objects); validate `req.query`
   too, since attackers send arrays where strings are expected. Fastify: use
   `@fastify/type-provider-zod` so route `schema` types `request.body`.
+- Hono: every input a handler reads comes from `c.req.valid(target)` after a
+  `zValidator(target, Schema)` for `param`, `query`, `json`, `form`, `header` or
+  `cookie`. Never read `c.req.json()`, `c.req.query()` or `c.req.parseBody()` straight
+  into domain code. `defineHandler()` from `hono/handler` does the same job but is
+  marked experimental; use `zValidator` until that changes.
 - Env: parsed in one `config.ts` at startup, exported frozen. `node --env-file=.env`
   locally instead of `dotenv`; `process.loadEnvFile()` is stable since Node 24.
 
@@ -273,6 +281,12 @@ Collections · Boundaries and validation · Errors · Async · Performance on th
   braces (`/:file{.:ext}`), `req.params` has a null prototype.
 - Fastify: the default error handler sends `error.message` for every status including
   500. Always set a root `setErrorHandler` that returns a generic body for 500 and above.
+- Hono: one `app.onError` on the root app is the error handler, and `app.notFound`
+  answers unmatched routes in the same problem-details shape. Hono's own middleware
+  throws `HTTPException`; map it there by `err.status`, with a generic body for 500 and
+  above. `zValidator` answers a failed parse with its own JSON body, so pass it a hook
+  that throws the repo's validation error and let `onError` shape the response.
+  Handlers never build an error response themselves.
 - Every `EventEmitter` and stream needs an `error` listener or the process crashes.
 
 ## Async

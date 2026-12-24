@@ -1,6 +1,6 @@
 ---
 name: typescript-coding
-description: How to write TypeScript on Node in this codebase - the house standard for any TypeScript, JavaScript or Node work, from a one-line fix to a new service. Use it every time you write, change, review or test TypeScript - new modules, Express or Fastify handlers, GraphQL resolvers, repository functions, scripts, config, tests - even when the user only says "add a function", "fix this bug", "write the handler for X" or "clean this up" and never mentions TypeScript, style or quality. Also use it when reviewing a diff that shows any, as casts, the ! operator, enum, forEach pushing into arrays, await inside loops, SQL or business rules in a controller, boolean flag parameters, console.log, or vi.mock of the project's own modules. The refactoring sub-skill inside covers converting existing code safely.
+description: How to write TypeScript on Node in this codebase - the house standard for any TypeScript, JavaScript or Node work, from a one-line fix to a new service. Use it every time you write, change, review or test TypeScript - new modules, Hono, Express or Fastify handlers, server-rendered TSX pages, GraphQL resolvers, repository functions, scripts, config, tests - even when the user only says "add a function", "fix this bug", "write the handler for X" or "clean this up" and never mentions TypeScript, style or quality. Also use it when reviewing a diff that shows any, as casts, the ! operator, enum, forEach pushing into arrays, await inside loops, SQL or business rules in a controller, boolean flag parameters, console.log, or vi.mock of the project's own modules. The refactoring sub-skill inside covers converting existing code safely.
 ---
 
 # Writing TypeScript on Node
@@ -97,7 +97,8 @@ verified, say so first.
 - Functions are verbs that state the effect (`loadActivePrompt`, `toPolicyRow`);
   booleans read as predicates (`isMultiUnit`, `hasPolicy`); collections are plural; a
   `Map` is named by what it indexes (`policiesByPropertyId`). No abbreviations beyond
-  `id`, `url`, `db`, `req`, `res`, `ctx`. Comments say why, never what.
+  `id`, `url`, `db`, `req`, `res`, `ctx`, and `c` for Hono's context. Comments say why,
+  never what.
 
 ### Modules and layers
 
@@ -107,7 +108,7 @@ verified, say so first.
 - Dependency direction is one way: route, controller, service, repository, db. Routes
   and controllers parse, validate and map errors to HTTP. Services hold rules and own
   the transaction. Repositories hold SQL and return rows mapped once at the edge. No
-  `req`/`res` below the controller, no SQL above the repository.
+  `req`/`res` (Hono's `c`) below the controller, no SQL above the repository.
 - Dependencies arrive as parameters. Services are factory functions taking a `deps`
   object typed as the narrowest interface they use; one composition root (`app.ts`)
   builds the graph. No module-level singletons (`export const db = createPool()`), no
@@ -133,7 +134,7 @@ verified, say so first.
   process state is unreliable, the process exits and the orchestrator restarts it.
 - Domain errors cross layers as typed classes and are mapped to HTTP in exactly one
   place, the error handler, as RFC 9457 problem details. Controllers never write
-  `res.status(404)` by hand. Never leak stack traces or SQL to the client.
+  `res.status(404)` or `c.json(body, 404)` by hand. Never leak stack traces or SQL to the client.
 - `async`/`await` everywhere. No floating promises: await, return, or
   `void p.catch(log)` with a reason. `return await` inside `try`. `Promise.all` for
   independent work, `Promise.allSettled` when partial failure is expected, bounded
